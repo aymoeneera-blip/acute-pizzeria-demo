@@ -1,0 +1,9 @@
+{
+  "name": "Acute Pizzeria Demo",
+  "short_name": "Acute Demo",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fffaf2",
+  "theme_color": "#171717",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

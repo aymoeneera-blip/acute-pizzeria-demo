@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#171717">
+  <meta name="description" content="A concept mobile ordering experience for Acute Pizzeria. Independent demo, not an official restaurant app.">
+  <title>Acute Pizzeria — Demo</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <style>
+    :root{--ink:#171717;--muted:#777;--cream:#fffaf2;--red:#b73528;--gold:#f0b94d;--line:#eee4d8}
+    *{box-sizing:border-box} body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    header{background:var(--ink);color:white;padding:22px 18px 24px}
+    .wrap{max-width:980px;margin:auto;padding:0 16px}
+    .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .brand{font-weight:900;letter-spacing:.04em;font-size:20px}
+    .tag{font-size:11px;border:1px solid #777;border-radius:20px;padding:5px 9px;color:#ddd}
+    .hero{padding:25px 0 8px;max-width:650px}
+    .hero h1{font-size:clamp(30px,7vw,48px);line-height:1.02;margin:8px 0 10px}
+    .hero p{color:#ddd;margin:0}
+    .notice{background:#fff1cf;color:#5c4210;border:1px solid #f1d994;padding:11px 13px;border-radius:12px;margin:18px auto;font-size:13px}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:25px 0 12px}
+    h2{font-size:23px;margin:0}
+    .sub{color:var(--muted);font-size:13px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+    .card{background:white;border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 4px 15px #43200a0a}
+    .food-art{height:135px;display:grid;place-items:center;background:radial-gradient(circle at 50% 55%,#f5d89d,#e9a85b 60%,#c56b37);font-size:64px}
+    .card-body{padding:14px}
+    .card h3{margin:0 0 5px;font-size:18px}
+    .card p{margin:0;color:var(--muted);font-size:13px;min-height:38px}
+    .price-row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;gap:8px}
+    .price{font-weight:800}
+    button{border:0;border-radius:999px;padding:10px 15px;background:var(--red);color:white;font-weight:700;cursor:pointer}
+    button.secondary{background:#f4e9dc;color:var(--ink)}
+    button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+    .panel{background:white;border:1px solid var(--line);border-radius:17px;padding:17px}
+    .panel h3{margin:0 0 7px}
+    .cart-line{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+    .cart-total{display:flex;justify-content:space-between;font-weight:900;padding:13px 0}
+    input{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font:inherit;margin:6px 0 10px}
+    .loyalty{background:var(--ink);color:white;border-radius:17px;padding:18px;margin-top:18px}
+    .loyalty p{color:#ddd;margin:5px 0}
+    footer{padding:30px 16px 45px;text-align:center;color:var(--muted);font-size:13px}
+    .small{font-size:12px;color:var(--muted)}
+    @media(max-width:650px){.two{grid-template-columns:1fr}.top{align-items:flex-start}.tag{max-width:145px;text-align:center}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top"><div class="brand">ACUTE PIZZERIA</div><span class="tag">INDEPENDENT CONCEPT DEMO</span></div>
+    <div class="hero">
+      <div style="color:#f0b94d;font-weight:800;font-size:12px;letter-spacing:.12em">SOURDOUGH PIZZA · TORONTO</div>
+      <h1>Good pizza.<br>Made for sharing.</h1>
+      <p>A sample mobile ordering experience designed around direct orders, easy reordering and customer rewards.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="notice"><strong>Demo only:</strong> This is an independent concept, not an official Acute Pizzeria app. Menu items and prices below are sample content and must be confirmed by the restaurant before any real orders are accepted.</div>
+
+  <div class="section-head"><div><h2>Sample menu</h2><div class="sub">Tap Add to build a sample order</div></div><span class="sub">Prices shown in CAD · illustrative</span></div>
+  <section class="grid" id="menu"></section>
+
+  <div class="two">
+    <section class="panel">
+      <h2 style="font-size:21px">Your basket</h2>
+      <div id="cart"><p class="sub">Your basket is empty.</p></div>
+      <div class="cart-total"><span>Demo total</span><span id="total">$0.00</span></div>
+      <label for="customer">Your name</label><input id="customer" placeholder="Name" autocomplete="name">
+      <label for="notes">Order notes (optional)</label><input id="notes" placeholder="Pickup time, allergies, etc.">
+      <button id="whatsapp" style="width:100%">Prepare WhatsApp order</button>
+      <p class="small">This opens WhatsApp with a draft message. It does not place or pay for an order.</p>
+    </section>
+    <section class="panel">
+      <h2 style="font-size:21px">Pickup & contact</h2>
+      <p class="sub">Concept location details — confirm directly with the restaurant.</p>
+      <p><strong>Acute Pizzeria</strong><br>1745 Dundas St W<br>Toronto, ON, Canada</p>
+      <p><strong>Phone:</strong> +1 416-588-6666</p>
+      <button class="secondary" id="call" style="width:100%">Call restaurant</button>
+      <p class="small">Opening hours, delivery zones and current contact details should be verified before launch.</p>
+    </section>
+  </div>
+
+  <section class="loyalty">
+    <div style="color:#f0b94d;font-weight:800;font-size:12px;letter-spacing:.1em">SAMPLE LOYALTY CONCEPT</div>
+    <h2 style="margin-top:5px">A little reward for every visit.</h2>
+    <p>In a production version, customers could earn points on eligible purchases and redeem rewards.</p>
+    <button class="secondary" id="points">Preview loyalty points</button>
+    <p id="pointsText" class="small" style="color:#ddd">Demo points: 0</p>
+  </section>
+</main>
+
+<footer>
+  Independent concept created for discussion. Not affiliated with or endorsed by Acute Pizzeria.<br>
+  No real orders, payments, customer accounts or loyalty balances are processed in this demo.
+</footer>
+
+<script>
+const products = [
+  {id:1,name:"Margherita",desc:"Tomato, mozzarella, basil — sample menu item.",price:18.00,emoji:"🍕"},
+  {id:2,name:"Pepperoni",desc:"Tomato, mozzarella and pepperoni — sample menu item.",price:21.00,emoji:"🍕"},
+  {id:3,name:"Sourdough Special",desc:"A house-inspired special — ingredients to be confirmed.",price:23.00,emoji:"🧀"},
+  {id:4,name:"Garlic Knots",desc:"A shareable side — sample menu item.",price:8.00,emoji:"🥖"}
+];
+const cart = {};
+const money = n => new Intl.NumberFormat("en-CA",{style:"currency",currency:"CAD"}).format(n);
+function renderMenu(){
+  document.getElementById("menu").innerHTML = products.map(p=>`
+    <article class="card"><div class="food-art" aria-hidden="true">${p.emoji}</div>
+    <div class="card-body"><h3>${p.name}</h3><p>${p.desc}</p>
+    <div class="price-row"><span class="price">${money(p.price)}</span><button onclick="add(${p.id})">Add</button></div></div></article>`).join("");
+}
+function add(id){cart[id]=(cart[id]||0)+1;renderCart()}
+function renderCart(){
+  const entries=products.filter(p=>cart[p.id]);
+  const el=document.getElementById("cart");
+  if(!entries.length){el.innerHTML='<p class="sub">Your basket is empty.</p>'}
+  else{el.innerHTML=entries.map(p=>`<div class="cart-line"><span>${p.name} × ${cart[p.id]}</span><span>${money(p.price*cart[p.id])} <button class="secondary" style="padding:4px 9px;margin-left:5px" onclick="removeOne(${p.id})" aria-label="Remove one ${p.name}">−</button></span></div>`).join("")}
+  const total=entries.reduce((s,p)=>s+p.price*cart[p.id],0);
+  document.getElementById("total").textContent=money(total);
+}
+function removeOne(id){cart[id]--;if(cart[id]<=0)delete cart[id];renderCart()}
+document.getElementById("whatsapp").addEventListener("click",()=>{
+  const entries=products.filter(p=>cart[p.id]);
+  if(!entries.length){alert("Please add an item to your basket first.");return}
+  const name=document.getElementById("customer").value.trim()||"Not provided";
+  const notes=document.getElementById("notes").value.trim()||"None";
+  const lines=entries.map(p=>`${p.name} x ${cart[p.id]} — ${money(p.price*cart[p.id])}`).join("\n");
+  const total=entries.reduce((s,p)=>s+p.price*cart[p.id],0);
+  const msg=`Hello Acute Pizzeria. This is a DEMO order preview, not a confirmed order.\nName: ${name}\n${lines}\nIllustrative total: ${money(total)}\nNotes: ${notes}\nPlease confirm current menu, prices and availability.`;
+  window.open("https://wa.me/14165886666?text="+encodeURIComponent(msg),"_blank","noopener");
+});
+document.getElementById("call").addEventListener("click",()=>location.href="tel:+14165886666");
+let demoPoints=0;
+document.getElementById("points").addEventListener("click",()=>{
+  demoPoints+=10;
+  document.getElementById("pointsText").textContent="Demo points: "+demoPoints+" (sample only; no real rewards are issued)";
+});
+renderMenu();renderCart();
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){navigator.serviceWorker.register("./sw.js").catch(()=>{});}
+</script>
+</body>
+</html>
